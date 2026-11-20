@@ -156,3 +156,8 @@ WHEN an open no-answer or connected call is saved
 THE SYSTEM SHALL restore that call
 AND WHEN the saved desk was only cranking or ringing
 THE SYSTEM SHALL resume idle.
+
+### EARS-NB-28
+
+WHEN a slip contains a bidirectional control character
+THE SYSTEM SHALL strip it before storing the text.

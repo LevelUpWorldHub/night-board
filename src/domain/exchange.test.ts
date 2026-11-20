@@ -165,6 +165,10 @@ describe("exchange", () => {
     expect(cleanSlip("Check\u00003C")).toEqual({ ok: true, text: "Check3C" });
   });
 
+  it("EARS-NB-28 strips bidirectional overrides from a slip", () => {
+    expect(cleanSlip("\u202E3C is fine")).toEqual({ ok: true, text: "3C is fine" });
+  });
+
   it("EARS-NB-22 a party report still records the missed ring", () => {
     let desk = reduce(createDesk(), { type: "start-round" }, 4);
     desk = reduce(ringOut(wind(desk, 80, 4), 4), { type: "hangup" }, 4);

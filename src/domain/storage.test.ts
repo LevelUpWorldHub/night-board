@@ -62,6 +62,25 @@ describe("storage", () => {
       }),
     );
     expect(foreign.ok).toBe(false);
+    const bulky = deserializeDesk(
+      JSON.stringify({
+        version: 1,
+        rehearsal: true,
+        history: Array.from({ length: 81 }, (_, index) => ({
+          id: `peg-${index}`,
+          residentId: "ada-voss",
+          outcome: "answered",
+          slip: null,
+          partyFromId: null,
+          partyLine: null,
+          at: index,
+        })),
+        heardPartyFrom: [],
+        seq: 2,
+        round: null,
+      }),
+    );
+    expect(bulky.ok).toBe(false);
   });
 
   it("round-trips an idle desk and resumes an open round", () => {

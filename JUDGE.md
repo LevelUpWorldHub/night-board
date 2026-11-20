@@ -23,6 +23,20 @@ Top gaps:
 - Design: the party-line sentence sits on the same line as Marcus's name, and **Start the night round** sinks into the oak panel.
 - Impact: the house is a simulator. That is honest, and it is also why a building captain cannot use it on a real round yet.
 
+## Round 2 — Kiro depth
+
+`scripts/check-kiro-layout.mjs` now fails the hook runner and Vitest when a hook file leaves the v1 schema, a steering file drops the documented inclusion front matter, the exchange-clerk profile loses `includeMcpJson`, or `mcp.json` stops launching `mcp/server.ts`. That is a check on the files. It is not a Kiro session.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 6.5 |
+| Technological Implementation | 6.5 |
+| Design | 7.0 |
+| Innovation/Idea | 7.5 |
+| Presentation | 5.5 |
+
+Top gaps: unchanged from round 1, except the schema can no longer drift silently. Technological Implementation stays capped while Kiro itself has not executed the files.
+
 ## Stop rule
 
 Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.

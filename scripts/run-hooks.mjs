@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 
+const layout = spawn("node", ["scripts/check-kiro-layout.mjs"], { stdio: "inherit" });
+const layoutCode = await new Promise((resolve) => layout.on("close", resolve));
+if (layoutCode !== 0) process.exit(layoutCode ?? 1);
+console.log("ok Kiro layout");
+
 const all = process.argv.includes("--all");
 const files = readdirSync(".kiro/hooks").filter((name) => name.endsWith(".json")).sort();
 

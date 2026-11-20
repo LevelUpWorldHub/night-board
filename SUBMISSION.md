@@ -123,7 +123,7 @@ Compared with an unstructured pass, the spec fixed the party-line rule before th
 - `PostTaskExec` is `npm test`. The local runner skips it unless `--all`, so the hook check does not recurse.
 - `SessionStart` is an agent prompt. It is valid JSON. It was not injected into a Kiro conversation, because there was no Kiro session.
 
-`scripts/run-hooks.mjs` is the local stand-in that feeds JSON on stdin and checks the exit code. It prints `skip agent hook` for the session prompt. That line is intentional.
+`scripts/run-hooks.mjs` is the local stand-in that feeds JSON on stdin and checks the exit code. It prints `skip agent hook` for the session prompt. That line is intentional. Before the hooks, it runs `scripts/check-kiro-layout.mjs`, which rejects a hook file that is not schema v1, a steering file whose front matter is not one of `always`, `fileMatch`, `manual`, or `auto`, an exchange-clerk profile missing `includeMcpJson: true`, or an MCP config that does not launch `mcp/server.ts`. That check is also a Vitest.
 
 ### Steering
 

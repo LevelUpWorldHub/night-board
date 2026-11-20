@@ -240,10 +240,11 @@
 }
 
 .shutter {
-  width: 54px;
-  height: 18px;
+  width: 84px;
+  height: 28px;
   margin-left: auto;
   background: #8d9390;
+  border: 2px solid #1c140e;
   transform-origin: top center;
   transition: transform 180ms ease;
 }
@@ -259,7 +260,8 @@
   padding: 0.9rem;
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
 }
-.paper .hint { color: var(--nb-hint); }
+.paper .hint, .peg-detail { color: var(--nb-hint); }
+.peg-detail { display: block; font-size: 0.9rem; line-height: 1.4; margin-top: 0.2rem; max-width: 28ch; }
 
 .peg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
 .peg-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem; align-items: start; min-height: 32px; }
@@ -290,6 +292,7 @@
   color: var(--nb-cream);
   border-color: var(--nb-brass);
 }
+.slip textarea::placeholder { color: #e4d3b0; opacity: 1; }
 .honesty { margin-top: 1rem; }
 
 .desk :focus-visible { outline: 2px solid var(--nb-brass); outline-offset: 3px; }

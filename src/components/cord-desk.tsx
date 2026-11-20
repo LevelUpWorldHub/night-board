@@ -125,13 +125,12 @@ export function CordDesk({
         ) : null}
         <Button
           type="button"
-          variant="outline"
           onClick={onStart}
           disabled={Boolean(desk.round && !desk.round.closed) || desk.phase.kind !== "idle"}
         >
           Start the night round
         </Button>
-        <Button type="button" variant="ghost" onClick={onClose} disabled={!desk.round || desk.round.closed || desk.phase.kind !== "idle"}>
+        <Button type="button" variant="outline" onClick={onClose} disabled={!desk.round || desk.round.closed || desk.phase.kind !== "idle"}>
           Close the book
         </Button>
       </div>
@@ -142,7 +141,7 @@ export function CordDesk({
           value={desk.draft}
           maxLength={1000}
           aria-invalid={tooLong}
-          placeholder="Check 3C. Nell says the kitchen light is out and the dog is in."
+          placeholder="A short note for this jack."
           onChange={(event) => onDraft(event.target.value)}
         />
         <p className="hint">{desk.draft.trim().length}/280</p>

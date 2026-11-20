@@ -67,8 +67,9 @@ function PegHistory({ pegs }: { pegs: Peg[] }) {
 function PegDetail({ peg }: { peg: Peg | undefined }) {
   if (!peg?.slip && !peg?.partyLine) return null;
   return (
-    <span className="hint">
-      {peg.partyLine ? `${peg.partyLine} ` : ""}
+    <span className="peg-detail">
+      {peg.partyLine ? peg.partyLine : null}
+      {peg.partyLine && peg.slip ? " " : null}
       {peg.slip ?? ""}
     </span>
   );

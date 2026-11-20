@@ -37,6 +37,20 @@ Top gaps:
 
 Top gaps: unchanged from round 1, except the schema can no longer drift silently. Technological Implementation stays capped while Kiro itself has not executed the files.
 
+## Round 3 — design
+
+The peg detail is its own line under the name, so Nell's report no longer collides with "Marcus Pell · 3C". The shutter is a larger drop. The slip placeholder is no longer a copy of the demo sentence. **Start the night round** uses the brass key. Checked again in Chrome: 3C stays dark, Nell's lamp still lights on the miss, and the pinned slip wraps on the sheet. Placeholder contrast is in the WCAG pair list.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 6.5 |
+| Technological Implementation | 6.5 |
+| Design | 8.0 |
+| Innovation/Idea | 7.5 |
+| Presentation | 5.5 |
+
+Top gaps: the mouthpiece still goes quiet the moment the slip is pinned, so the wow leaves the headline. No public video. Kiro has still not executed the project.
+
 ## Stop rule
 
 Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.

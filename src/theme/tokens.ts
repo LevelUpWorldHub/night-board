@@ -18,4 +18,5 @@ export const textPairs: Array<[string, string, string]> = [
   [ink, windowGold, "ink on a lit window"],
   [hintInk, paper, "hint on the peg sheet"],
   [cream, "#070605", "cream on a dark window"],
+  ["#e4d3b0", "#120c09", "slip placeholder on the oak field"],
 ];

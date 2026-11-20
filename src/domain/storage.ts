@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { createDesk } from "./exchange";
 import { residentById, roundOrder } from "./house";
-import type { Desk, Peg, Round } from "./types";
+import type { Desk, Peg, Phase, Round } from "./types";
 
 export const STORAGE_KEY = "night-board:v1";
 
@@ -23,6 +23,21 @@ const roundSchema = z.object({
   closed: z.boolean(),
 });
 
+const phaseSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("connected"),
+    residentId: z.string().max(80),
+    speakerId: z.string().max(80),
+    party: z.boolean(),
+    line: z.string().min(1).max(400),
+  }),
+  z.object({
+    kind: z.literal("no-answer"),
+    residentId: z.string().max(80),
+    offerId: z.string().max(80).nullable(),
+  }),
+]);
+
 const savedSchema = z.object({
   version: z.literal(1),
   rehearsal: z.boolean(),
@@ -30,6 +45,8 @@ const savedSchema = z.object({
   heardPartyFrom: z.array(z.string().max(80)).max(20),
   seq: z.number().int().positive().max(1_000_000),
   round: roundSchema.nullable(),
+  held: z.string().max(400).nullable().optional(),
+  phase: phaseSchema.nullable().optional(),
 });
 
 export interface MemoryStorage {
@@ -48,6 +65,8 @@ export function serializeDesk(desk: Desk): string {
     heardPartyFrom: desk.heardPartyFrom,
     seq: desk.seq,
     round: desk.round,
+    held: desk.held,
+    phase: persistedPhase(desk.phase),
   });
 }
 
@@ -64,6 +83,9 @@ export function deserializeDesk(raw: string): LoadResult {
   if (result.data.round && !roundKnown(result.data.round)) {
     return fail("The open round does not match Harrow House.");
   }
+  if (result.data.phase && !phaseKnown(result.data.phase)) {
+    return fail("The open call names a jack this house does not have.");
+  }
   const desk = createDesk();
   return {
     ok: true,
@@ -74,6 +96,8 @@ export function deserializeDesk(raw: string): LoadResult {
       heardPartyFrom: result.data.heardPartyFrom.filter((id) => residentById(id)),
       seq: result.data.seq,
       round: result.data.round,
+      held: result.data.held ?? null,
+      phase: result.data.phase ?? { kind: "idle" },
       selectedId:
         result.data.round && !result.data.round.closed
           ? (result.data.round.order[result.data.round.index] ?? desk.selectedId)
@@ -101,6 +125,11 @@ export function clearDesk(storage: MemoryStorage): void {
   storage.removeItem(STORAGE_KEY);
 }
 
+function persistedPhase(phase: Phase): Phase | null {
+  if (phase.kind === "connected" || phase.kind === "no-answer") return phase;
+  return null;
+}
+
 function pegsKnown(pegs: Peg[]): boolean {
   return pegs.every((peg) => residentById(peg.residentId) && (!peg.partyFromId || residentById(peg.partyFromId)));
 }
@@ -111,6 +140,12 @@ function roundKnown(round: Round): boolean {
   if (round.order.some((id, index) => id !== expected[index])) return false;
   if (round.index > round.order.length) return false;
   return pegsKnown(round.pegs);
+}
+
+function phaseKnown(phase: Extract<Phase, { kind: "connected" | "no-answer" }>): boolean {
+  if (!residentById(phase.residentId)) return false;
+  if (phase.kind === "connected") return Boolean(residentById(phase.speakerId));
+  return !phase.offerId || Boolean(residentById(phase.offerId));
 }
 
 function fail(error: string): LoadResult {

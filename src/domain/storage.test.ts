@@ -1,6 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { createDesk, reduce } from "./exchange";
 import { clearDesk, deserializeDesk, loadDesk, saveDesk, type MemoryStorage } from "./storage";
+import type { Desk } from "./types";
+
+function wind(desk: Desk, charge: number): Desk {
+  let next = reduce(desk, { type: "crank", delta: Math.min(40, charge) });
+  const have = next.phase.kind === "cranking" ? next.phase.charge : 0;
+  if (have < charge) next = reduce(next, { type: "crank", delta: charge - have });
+  return reduce(next, { type: "release" });
+}
+
+function ringOut(desk: Desk): Desk {
+  let next = desk;
+  for (let guard = 0; next.phase.kind === "ringing" && guard < 4; guard += 1) {
+    next = reduce(next, { type: "cycle" });
+  }
+  return next;
+}
 
 class Memory implements MemoryStorage {
   values = new Map<string, string>();
@@ -61,6 +77,23 @@ describe("storage", () => {
       expect(loaded.desk.round?.closed).toBe(false);
       expect(loaded.desk.selectedId).toBe("ada-voss");
     }
+  });
+
+  it("EARS-NB-27 restores an open miss and drops a half-wound crank", () => {
+    const memory = new Memory();
+    let missed = reduce(createDesk(), { type: "start-round" }, 4);
+    missed = reduce(ringOut(wind(missed, 80)), { type: "hangup" }, 4);
+    missed = ringOut(wind(missed, 80));
+    expect(missed.phase.kind).toBe("no-answer");
+    saveDesk(memory, missed);
+    const loaded = loadDesk(memory);
+    expect(loaded.ok).toBe(true);
+    if (loaded.ok) {
+      expect(loaded.desk.phase).toMatchObject({ kind: "no-answer", residentId: "marcus-pell", offerId: "nell-keene" });
+    }
+    const winding = reduce(createDesk(), { type: "crank", delta: 40 });
+    saveDesk(memory, winding);
+    expect(loadDesk(memory).desk.phase.kind).toBe("idle");
   });
 
   it("reports a full browser store and can clear it", () => {

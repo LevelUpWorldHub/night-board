@@ -6,6 +6,6 @@ Charge is 0–100. A release below 70 does not ring. 95 is full brass. One cord.
 
 A party line does not rewrite the miss. The peg for the dark window stays `no-answer` and stores the neighbor's line beside it. Pinning a slip while her lamp is still lit is refused, so the miss cannot close before she is seated.
 
-The peg book is versioned JSON in `localStorage`. A refresh drops an in-progress crank or ring and resumes the open round at the same index, idle. Corrupt JSON opens a fresh desk and shows an error. Zod bounds the arrays so a hostile book cannot ask the parser for an unbounded collection.
+The peg book is versioned JSON in `localStorage`. A refresh restores an open no-answer or connected call, including the held line, and drops a half-wound crank or a ring that had not finished. Corrupt JSON opens a fresh desk and shows an error. Zod bounds the arrays so a hostile book cannot ask the parser for an unbounded collection.
 
 The MCP server calls `judgeCall` and `effectivePolicy`. It does not own a second copy of the rules.

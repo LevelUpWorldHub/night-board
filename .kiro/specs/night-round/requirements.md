@@ -149,3 +149,10 @@ THE SYSTEM SHALL tell them to release the crank.
 WHEN a call is pegged with a spoken line
 THE SYSTEM SHALL keep that line in the mouthpiece
 UNTIL the operator winds the crank again.
+
+### EARS-NB-27
+
+WHEN an open no-answer or connected call is saved
+THE SYSTEM SHALL restore that call
+AND WHEN the saved desk was only cranking or ringing
+THE SYSTEM SHALL resume idle.

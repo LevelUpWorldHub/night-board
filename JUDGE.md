@@ -65,6 +65,20 @@ Pinning the slip no longer replaces Nell's line with "The board is quiet." The m
 
 Top gaps: there is still no public YouTube video, so Presentation cannot be scored as if a judge had watched one. A reload drops an open call that has not been pegged yet. Kiro has still not executed the project.
 
+## Round 5 — robustness
+
+An open miss or a connected call now survives a reload, including who is on the cord. A half-wound crank or an unfinished ring still resumes idle, so a refresh cannot replay a cadence by itself. `EARS-NB-27` covers that. 36 tests passed.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 7.0 |
+| Technological Implementation | 6.5 |
+| Design | 8.2 |
+| Innovation/Idea | 7.5 |
+| Presentation | 6.5 |
+
+Top gaps: still no Kiro execution and no public video. A peg note can still contain bidirectional control characters, which can spoof the sheet.
+
 ## Stop rule
 
 Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.

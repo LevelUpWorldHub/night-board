@@ -109,7 +109,7 @@ What is in the repo, and what was actually run:
 
 ### Spec-driven development
 
-`.kiro/specs/night-round/` has `requirements.md` (EARS ids `EARS-NB-01` through `EARS-NB-26`), `design.md`, and `tasks.md`. The reducer and the domain tests were written against those ids. `scripts/verify-ears.mjs` fails if a requirement id has no domain test. That script is the Stop hook, and `npm run hooks` runs it.
+`.kiro/specs/night-round/` has `requirements.md` (EARS ids `EARS-NB-01` through `EARS-NB-27`), `design.md`, and `tasks.md`. The reducer and the domain tests were written against those ids. `scripts/verify-ears.mjs` fails if a requirement id has no domain test. That script is the Stop hook, and `npm run hooks` runs it.
 
 Compared with an unstructured pass, the spec fixed the party-line rule before the UI existed: a neighbor can speak, and the missed resident's peg stays a miss. That rule is `EARS-NB-22`, with a test, not a caption invented in the component.
 

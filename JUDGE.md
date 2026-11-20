@@ -93,6 +93,20 @@ A right-to-left override in a slip was stored and would have painted the peg bac
 
 Top gaps: unchanged at the top. No Kiro session. No public video. The remaining product limits are the ones in the cut list (no real calls, one building, one cord).
 
+## Round 7 — accessibility
+
+The slip's character count is now the textarea's description. Captions, the keyboard crank, the contrast pairs, and the reduced-motion rules were already in place. None of the five criteria moved.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 7.2 |
+| Technological Implementation | 6.5 |
+| Design | 8.2 |
+| Innovation/Idea | 7.5 |
+| Presentation | 6.5 |
+
+Top gaps: same as round 6.
+
 ## Stop rule
 
 Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.

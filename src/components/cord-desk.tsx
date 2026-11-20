@@ -141,10 +141,13 @@ export function CordDesk({
           value={desk.draft}
           maxLength={1000}
           aria-invalid={tooLong}
+          aria-describedby="slip-count"
           placeholder="A short note for this jack."
           onChange={(event) => onDraft(event.target.value)}
         />
-        <p className="hint">{desk.draft.trim().length}/280</p>
+        <p id="slip-count" className="hint">
+          {desk.draft.trim().length}/280
+        </p>
         <Button type="button" onClick={onFile} disabled={!slipReady}>
           Pin the slip
         </Button>

@@ -107,6 +107,18 @@ The slip's character count is now the textarea's description. Captions, the keyb
 
 Top gaps: same as round 6.
 
+## Round 8 — docs
+
+Removed the unused scaffold icons. README now records that `npm audit` was clean on 20 November 2026. No criterion score changed. This is the second round in a row without a gain, so the loop stops. Twelve rounds were not required. 9.5 on every criterion is not an honest claim: Technological Implementation stays at 6.5 because Kiro never executed the files, and Presentation stays at 6.5 because there is no public YouTube video.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 7.2 |
+| Technological Implementation | 6.5 |
+| Design | 8.2 |
+| Innovation/Idea | 7.5 |
+| Presentation | 6.5 |
+
 ## Stop rule
 
-Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.
+Stopped after rounds 7 and 8 left every score unchanged. Do not invent a Kiro transcript or a video URL to push those two criteria higher.

@@ -34,6 +34,8 @@ npm start
 
 `npm start` also listens on port 4317. GitHub Actions runs lint, types, tests, hook commands, and the production build.
 
+On 20 November 2026, `npm audit` reported no known vulnerabilities for this lockfile.
+
 `.npmrc` sets `legacy-peer-deps=true` because npm 10's arborist fails to install Vitest 5's optional peers (`edgesOut`). `npm ci` in CI uses that file.
 
 ## Layout

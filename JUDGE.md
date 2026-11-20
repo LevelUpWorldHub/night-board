@@ -51,6 +51,20 @@ The peg detail is its own line under the name, so Nell's report no longer collid
 
 Top gaps: the mouthpiece still goes quiet the moment the slip is pinned, so the wow leaves the headline. No public video. Kiro has still not executed the project.
 
+## Round 4 — demo moment
+
+Pinning the slip no longer replaces Nell's line with "The board is quiet." The mouthpiece keeps the spoken line until the next wind. Chrome confirmed the kitchen-and-dog line is still the headline after the peg is stamped. Her window stays lamped while she is on the cord. `EARS-NB-26` covers the hold.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 6.5 |
+| Technological Implementation | 6.5 |
+| Design | 8.2 |
+| Innovation/Idea | 7.5 |
+| Presentation | 6.5 |
+
+Top gaps: there is still no public YouTube video, so Presentation cannot be scored as if a judge had watched one. A reload drops an open call that has not been pegged yet. Kiro has still not executed the project.
+
 ## Stop rule
 
 Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.

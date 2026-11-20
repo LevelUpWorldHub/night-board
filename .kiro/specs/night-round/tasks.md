@@ -9,6 +9,7 @@
 - [x] Add the Night Board MCP server and a stdio test
 - [x] Add hook files plus a runner that executes the command hooks
 - [x] Keep a lit party lamp from swallowing the miss when the slip is pinned early
+- [x] Hold the spoken line in the mouthpiece until the next wind
 - [x] Document the cut list, demo, and Devpost fields without invented results
 
 # Optional, not in this build

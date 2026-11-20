@@ -23,6 +23,7 @@ export function caption(desk: Desk): string {
     const lamp = offer ? ` ${offer.name}'s jack lamp is lit.` : "";
     return `${name} did not lift. The window is dark.${lamp}`;
   }
+  if (desk.held) return desk.held;
   return desk.notice ?? "The board is quiet. Start the night round when the house is in.";
 }
 

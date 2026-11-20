@@ -143,3 +143,9 @@ THE SYSTEM SHALL keep the missed jack open
 AND THE SYSTEM SHALL tell the operator to seat the party cord first.
 WHEN the crank is still wound and the operator opens a round
 THE SYSTEM SHALL tell them to release the crank.
+
+### EARS-NB-26
+
+WHEN a call is pegged with a spoken line
+THE SYSTEM SHALL keep that line in the mouthpiece
+UNTIL the operator winds the crank again.

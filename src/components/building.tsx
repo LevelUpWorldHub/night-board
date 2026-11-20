@@ -35,7 +35,9 @@ export function Building({
                 if (!resident) return null;
                 const lit = windowLit(desk, resident.id);
                 const current = currentJack(desk) === resident.id;
-                const lamp = desk.phase.kind === "no-answer" && desk.phase.offerId === resident.id;
+                const lamp =
+                  (desk.phase.kind === "no-answer" && desk.phase.offerId === resident.id) ||
+                  (desk.phase.kind === "connected" && desk.phase.party && desk.phase.speakerId === resident.id);
                 return (
                   <button
                     key={resident.id}

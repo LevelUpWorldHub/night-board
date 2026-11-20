@@ -176,6 +176,14 @@ describe("exchange", () => {
     expect(peg?.partyFromId).toBe("nell-keene");
     expect(peg?.slip).toMatch(/kitchen light/);
     expect(windowLit(desk, "marcus-pell")).toBe(false);
+    expect(caption(desk)).toMatch(/kitchen went dark/);
+    expect(caption(reduce(desk, { type: "crank", delta: 25 }))).toMatch(/Magneto/);
+  });
+
+  it("EARS-NB-26 keeps the spoken line up until the next wind", () => {
+    const connected = ringOut(wind(reduce(createDesk(), { type: "start-round" }), 80));
+    const hung = reduce(connected, { type: "hangup" });
+    expect(caption(hung)).toMatch(/kettle is on/);
   });
 
   it("EARS-NB-25 a lit party lamp blocks the slip until the cord is seated", () => {

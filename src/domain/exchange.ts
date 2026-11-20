@@ -24,6 +24,7 @@ export function createDesk(): Desk {
     storageError: null,
     draft: "",
     seq: 1,
+    held: null,
   };
 }
 
@@ -128,7 +129,7 @@ function crank(desk: Desk, delta: number): Desk {
   }
   const current = desk.phase.kind === "cranking" ? desk.phase.charge : 0;
   const charge = clampCharge(current + clampDelta(delta));
-  return { ...desk, phase: { kind: "cranking", charge }, notice: null };
+  return { ...desk, phase: { kind: "cranking", charge }, notice: null, held: null };
 }
 
 function release(desk: Desk): Desk {
@@ -297,6 +298,7 @@ function startRound(desk: Desk): Desk {
     seq: desk.seq + 1,
     selectedId: order[0] ?? null,
     notice: "Night round open. Wind the crank for the first jack.",
+    held: null,
     round: { id: `round-${desk.seq}`, order, index: 0, pegs: [], closed: false },
   };
 }
@@ -366,6 +368,7 @@ function record(desk: Desk, now: number, partial: Omit<Peg, "id" | "at">): Desk 
       selectedId: done ? desk.selectedId : (round.order[index] ?? desk.selectedId),
       history: done ? [...desk.history, ...pegs].slice(-HISTORY_MAX) : desk.history,
       notice: done ? "The night round is in the book." : null,
+      held: heldLine(partial),
       storageError: null,
     };
   }
@@ -378,6 +381,7 @@ function record(desk: Desk, now: number, partial: Omit<Peg, "id" | "at">): Desk 
     heardPartyFrom: heard,
     history: [...desk.history, peg].slice(-HISTORY_MAX),
     notice: null,
+    held: heldLine(partial),
     storageError: null,
   };
 }
@@ -388,6 +392,16 @@ function makePeg(seq: number, now: number, partial: Omit<Peg, "id" | "at">): Peg
     id: `peg-${seq}`,
     at: Number.isFinite(now) && now >= 0 ? Math.floor(now) : 0,
   };
+}
+
+function heldLine(partial: Omit<Peg, "id" | "at">): string | null {
+  if (partial.partyLine) return partial.partyLine;
+  if (partial.outcome === "answered") return residentById(partial.residentId)?.answerLine ?? null;
+  if (partial.outcome === "no-answer") {
+    const resident = residentById(partial.residentId);
+    return resident ? `${resident.name} did not lift. The window is dark.` : null;
+  }
+  return null;
 }
 
 function spokenLine(desk: Desk, resident: Resident): string {

@@ -32,7 +32,7 @@ Say: "Silence is the alarm. The party line is still one wire, so the neighbor ca
 
 Click **Seat Nell's cord**. The caption changes to: "Nell Keene, 3B, on the party line. His kitchen went dark an hour ago. The dog is still inside."
 
-Leave that line on screen. Type: `Check 3C. Nell says the kitchen light is out and the dog is in.`
+The line stays in the mouthpiece after you pin it, until the next wind. Type: `Check 3C. Nell says the kitchen light is out and the dog is in.`
 
 Click **Pin the slip**. The peg stamps **No answer**. The slip and Nell's line sit under Marcus. 3C stays dark.
 

@@ -60,6 +60,7 @@ export interface Desk {
   storageError: string | null;
   draft: string;
   seq: number;
+  held: string | null;
 }
 
 export type Action =

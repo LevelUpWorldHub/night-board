@@ -1,5 +1,7 @@
 # Night Board
 
+**Live demo:** [https://night-board-kiroween.vercel.app](https://night-board-kiroween.vercel.app)
+
 A manual telephone switchboard for one building's night round. You wind the magneto, ring the jacks in order, and a missed answer leaves a dark window on Harrow House plus a peg on the sheet.
 
 This is a Kiroween 2026 Resurrection entry. The residents are simulated. The app does not place telephone calls.

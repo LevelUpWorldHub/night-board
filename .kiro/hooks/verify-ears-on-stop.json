@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify EARS coverage when the agent stops",
+      "description": "Fails if a night-round requirement id has no domain test.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node scripts/verify-ears.mjs"
+      },
+      "timeout": 30
+    }
+  ]
+}

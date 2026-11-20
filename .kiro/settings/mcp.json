@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "night-board": {
+      "command": "npx",
+      "args": ["--no-install", "tsx", "mcp/server.ts"],
+      "disabled": false,
+      "autoApprove": ["list_residents", "judge_call", "validate_pegs"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Judge notes
+
+Criteria are the five Stage Two criteria from the Kiroween 2026 rules, each scored 1–10. Stage One (Halloween theme and Kiro use) is pass/fail and is not one of these scores. Scores are what a judge could defend from the repo as it stood at the end of that round. They are not a claim that a Kiro session ran, that a video was uploaded, or that a public URL exists.
+
+## Round 1 — correctness
+
+Verified with Vitest (33 tests), `npm run hooks`, `tsc`, eslint, `npm run build`, and a headless Chrome pass of the dress rehearsal on http://127.0.0.1:4317.
+
+The Chrome pass showed Ada's line ("I'm in. The kettle is on."), Marcus's miss with 3C dark and Nell's lamp lit, the slip button disabled until her cord was seated, her party line, and a peg stamped No answer that kept both her line and the slip. Mobile width did not overflow. No page errors. CSP, `nosniff`, and `DENY` framing were on the response.
+
+| Criterion | Score |
+| --- | --- |
+| Potential Impact | 6.5 |
+| Technological Implementation | 6.0 |
+| Design | 7.0 |
+| Innovation/Idea | 7.5 |
+| Presentation | 5.5 |
+
+Top gaps:
+
+- Technological Implementation cannot go to the top of the scale in this environment. The `.kiro` files match the published v1 hook schema, steering front matter, and custom-agent fields, and the command hooks and MCP server were executed here. Kiro IDE, CLI, Web, and Crew were not logged in, so there is no Kiro transcript to show.
+- Presentation has no public YouTube video. The in-app moment also ends too soon: after the slip is pinned the mouthpiece says the board is quiet and the cord jumps to Ivo.
+- Design: the party-line sentence sits on the same line as Marcus's name, and **Start the night round** sinks into the oak panel.
+- Impact: the house is a simulator. That is honest, and it is also why a building captain cannot use it on a real round yet.
+
+## Stop rule
+
+Stop at 9.5 or better on every criterion, at 12 rounds, or after two rounds that do not raise any score. A missing video and a missing Kiro login are recorded here so later rounds do not invent them to inflate Presentation or Technological Implementation.

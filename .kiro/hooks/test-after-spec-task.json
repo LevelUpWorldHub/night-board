@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test after spec task",
+      "description": "Runs the suite after a spec task. The local runner skips this unless --all, so the hook check does not recurse.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "timeout": 120
+    }
+  ]
+}

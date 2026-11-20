@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check ring cadences on domain save",
+      "description": "Re-checks that every Harrow House jack has a unique non-empty cadence after the agent saves domain TypeScript.",
+      "trigger": "PostFileSave",
+      "matcher": "src/domain/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx --no-install tsx scripts/check-cadence.ts"
+      },
+      "timeout": 30
+    }
+  ]
+}

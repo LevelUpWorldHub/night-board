@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind the exchange rules",
+      "description": "Agent prompt. It is valid JSON. It is not injected here, because this environment has no Kiro session.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "agent",
+        "prompt": "Night Board is a simulated switchboard. One cord. A missed ring stays a miss even after the party line speaks. Do not add telephony, accounts, or a claim that Kiro executed this prompt."
+      }
+    }
+  ]
+}

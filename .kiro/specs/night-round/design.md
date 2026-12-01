@@ -6,6 +6,8 @@ Charge is 0–100. A release below 70 does not ring. 95 is full brass. One cord.
 
 A party line does not rewrite the miss. The peg for the dark window stays `no-answer` and stores the neighbor's line beside it. Pinning a slip while her lamp is still lit is refused, so the miss cannot close before she is seated.
 
+Slip sanitisation strips C0 controls except tab (U+0009) and line feed (U+000A). Carriage return (U+000D) is not an exempt character: it is stripped alongside the other C0 range so that Windows line-endings in pasted text do not reach stored pegs (EARS-NB-29).
+
 The peg book is versioned JSON in `localStorage`. A refresh restores an open no-answer or connected call, including the held line, and drops a half-wound crank or a ring that had not finished. Corrupt JSON opens a fresh desk and shows an error. Zod bounds the arrays so a hostile book cannot ask the parser for an unbounded collection.
 
 The MCP server calls `judgeCall` and `effectivePolicy`. It does not own a second copy of the rules.

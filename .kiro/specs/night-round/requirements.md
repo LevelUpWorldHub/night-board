@@ -161,3 +161,8 @@ THE SYSTEM SHALL resume idle.
 
 WHEN a slip contains a bidirectional control character
 THE SYSTEM SHALL strip it before storing the text.
+
+### EARS-NB-29
+
+WHEN a slip contains a carriage-return character (U+000D)
+THE SYSTEM SHALL strip it before judging or storing the text.

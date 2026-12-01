@@ -11,6 +11,7 @@
 - [x] Keep a lit party lamp from swallowing the miss when the slip is pinned early
 - [x] Hold the spoken line in the mouthpiece until the next wind
 - [x] Document the cut list, demo, and Devpost fields without invented results
+- [x] Strip carriage return (U+000D) from slips so Windows line-endings do not reach stored pegs (EARS-NB-29)
 
 # Optional, not in this build
 

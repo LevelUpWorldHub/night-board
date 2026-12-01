@@ -56,7 +56,7 @@ export function ringTarget(desk: Desk): string | null {
 }
 
 export function cleanSlip(input: string): { ok: true; text: string } | { ok: false; reason: string } {
-  const text = input.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u202A-\u202E\u2066-\u2069]/g, "").trim();
+  const text = input.replace(/[\u0000-\u0008\u000B-\u000D\u000E-\u001F\u202A-\u202E\u2066-\u2069]/g, "").trim();
   if (!text) return { ok: false, reason: "The slip is blank." };
   if (text.length > SLIP_MAX) return { ok: false, reason: "A slip holds 280 characters." };
   return { ok: true, text };

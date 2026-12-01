@@ -166,3 +166,14 @@ THE SYSTEM SHALL strip it before storing the text.
 
 WHEN a slip contains a carriage-return character (U+000D)
 THE SYSTEM SHALL strip it before judging or storing the text.
+
+### EARS-NB-30
+
+WHEN a resident comes to the door after a no-answer
+THE SYSTEM SHALL record the peg as `door`
+AND THE SYSTEM SHALL leave that window lit.
+
+### EARS-NB-31
+
+WHEN the operator types a draft longer than 1000 characters
+THE SYSTEM SHALL keep only the first 1000 characters in the draft field.

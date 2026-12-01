@@ -27,6 +27,18 @@ for (const file of readdirSync(".kiro/hooks").filter((name) => name.endsWith(".j
     if (action.type === "command" && typeof action.command !== "string") problems.push(`${file}: ${hook.name} command missing`);
     if (action.type === "agent" && typeof action.prompt !== "string") problems.push(`${file}: ${hook.name} prompt missing`);
     if (action.type !== "command" && action.type !== "agent") problems.push(`${file}: ${hook.name} action type`);
+    // A PostToolUse matcher must select tools (e.g. "write", "read", a plain name), not a file path.
+    // File-path patterns (containing "/" or a path separator like "\\." preceding a known extension)
+    // belong on PostFileSave or PostFileCreate.
+    if (hook.trigger === "PostToolUse" && typeof hook.matcher === "string") {
+      const looksLikeFilePath = /[/\\]|\\\.ts|\\\.js|\\\.mjs|\\\.json/.test(hook.matcher);
+      if (looksLikeFilePath) {
+        problems.push(
+          `${file}: ${hook.name} uses PostToolUse with a file-path matcher ("${hook.matcher}"); ` +
+          `use PostFileSave or PostFileCreate for file events, or a tool-name matcher for PostToolUse`,
+        );
+      }
+    }
   }
 }
 

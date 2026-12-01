@@ -40,12 +40,12 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Vitest, fast-check, Zod, No
 
 ## Try it out
 
-- Working app URL: **not deployed in this session.** Run `npm run dev` and open http://127.0.0.1:4317 . Put a public HTTPS URL on the form only after you deploy this repo. Do not invent one.
+- Working app URL: https://night-board-kiroween.vercel.app (public, no login; HTTP 200 checked 1 December 2026). Local fallback: `npm ci && npm run dev`, then http://127.0.0.1:4317 .
 - Login: none. If the form has a private testing-instructions box, write: "No account. Dress rehearsal is on. Start the night round. Ada answers. Marcus does not. Seat Nell's cord and pin the slip."
 
 ## Public code
 
-- GitHub URL: **not published from this environment.** The rules require a public GitHub repository (not GitLab or Bitbucket) with all source, assets, and run steps, an OSI license GitHub can show in About, and `.kiro/` at the repo root.
+- GitHub URL: https://github.com/LevelUpWorldHub/night-board (public, Apache-2.0 detected by GitHub, `/.kiro` at the root).
 - License file: `LICENSE`, Apache License 2.0, Copyright 2026 LevelUpWorldHub.
 - `.gitignore` does not ignore `.kiro`.
 
@@ -94,60 +94,34 @@ Capture, in order: the quiet desk at 11:58, Ada connected with the shutter down,
 
 ## Demo video
 
-- Length: follow `DEMO_SCRIPT.md`, 2:35, hard stop at 3:00. Judges do not have to watch past three minutes.
+- Length: 2:32, under the three-minute limit. Public on YouTube.
 - Show the project working in a desktop browser, which is the device it was built for.
-- Public YouTube URL: **not recorded yet.** Leave the field blank until the upload is public.
+- Public YouTube URL: https://www.youtube.com/watch?v=1kKznln-qYc
 - No copyrighted music, no third-party trademarks, no stock footage you do not have rights to.
 
 ## How Kiro was used
 
-This section is only what happened.
+This section is only what happened. Updated 1 December 2026.
 
-The project was built in Cursor by an agent, in the Kiroween submission window, using Kiro's published project layout. Kiro IDE, Kiro CLI, Kiro Web, and Kiro Crew were **not** available as a logged-in session. Kiro CLI's own docs require an AWS Builder ID browser login before `kiro-cli` will chat. That login was not completed here. No transcript, credit balance, or Kiro-generated diff is claimed.
+**Built in Cursor, not Kiro.** The app, the first `.kiro/` files (spec EARS-NB-01..28, five hooks, steering, MCP config, agent profile), the MCP server, and the tests through commit `bfe51c1` were written by a Cursor agent between 13 and 20 November 2026 in Kiro's documented project layout. Git history shows those commits as "Cursor Agent". No Kiro session produced them. The earlier statement that nothing in the repo had run in Kiro stays true for that code.
 
-What is in the repo, and what was actually run:
+**Real Kiro CLI sessions on 1 December 2026** (Kiro CLI 3.6.2, AWS Builder ID login, run non-interactively; full transcripts are kept outside the repo in the maintainer's ops folder, and `.kiro/SESSION-NOTES.md` lists the files changed):
 
-### Spec-driven development
+- *Session 1 (PR #1):* Kiro read the spec and code, found that carriage return survived slip cleaning, added EARS-NB-29 with a design note and task, fixed `cleanSlip`, added the test, wrote `.kiro/steering/testing-conventions.md`, and added a typecheck hook.
+- *Session 2A:* Kiro found that `kiro-cli agent list` did not discover the Markdown agent profile, and created `.kiro/agents/exchange-clerk.json`, which `kiro-cli agent validate` accepts and `kiro-cli agent list` shows. It audited the hook files against the documented v1 schema and changed none of the five originals.
+- *Session 2B (run as the `exchange-clerk` agent):* Kiro called the project MCP server's `list_residents`, `judge_call`, and `validate_pegs`, and used the results to pick a gap. It found that the typecheck hook used a `PostToolUse` trigger with a file-path matcher, which the docs reserve for tool IDs, and moved it to `PostFileSave`. It added a layout check that rejects that mistake. It added EARS-NB-30 (door outcome) and EARS-NB-31 (draft clamp) as spec entries with tests, including one fast-check property. Those two are coverage of behavior that already existed, not new features.
 
-`.kiro/specs/night-round/` has `requirements.md` (EARS ids `EARS-NB-01` through `EARS-NB-28`), `design.md`, and `tasks.md`. The reducer and the domain tests were written against those ids. `scripts/verify-ears.mjs` fails if a requirement id has no domain test. That script is the Stop hook, and `npm run hooks` runs it.
+What each feature really is:
 
-Compared with an unstructured pass, the spec fixed the party-line rule before the UI existed: a neighbor can speak, and the missed resident's peg stays a miss. That rule is `EARS-NB-22`, with a test, not a caption invented in the component.
+- **Spec-driven development:** `.kiro/specs/night-round/` (requirements, design, tasks). Cursor wrote 01-28. Kiro CLI added 29-31.
+- **Hooks:** `.kiro/hooks/*.json` in the v1 schema. `scripts/run-hooks.mjs` is a local stand-in that runs the command hooks and checks exit codes. Hooks have not been shown firing inside an interactive Kiro session.
+- **Steering:** `.kiro/steering/` has product, tech, structure, exchange-invariants, desk-accessibility (Cursor) and testing-conventions (Kiro).
+- **MCP:** `.kiro/settings/mcp.json` launches `mcp/server.ts`. Kiro CLI lists it and called its tools in Session 2B.
+- **Custom agent:** `.kiro/agents/exchange-clerk.json` (valid for the CLI) was created by Kiro and used for Session 2B. The older `.md` profile is not a CLI config and is kept only because the layout check reads it.
+- **Property-based testing:** fast-check tests in `src/domain/exchange.pbt.test.ts`. Run by Vitest, not by a Kiro PBT power.
+- **Powers, Kiro IDE, Web, Crew:** not used.
 
-### Agent hooks
-
-`.kiro/hooks/` uses the v1 schema and PascalCase triggers documented at https://kiro.dev/docs/hooks/.
-
-- `PostFileSave` runs `scripts/check-cadence.ts` on domain files.
-- `Stop` runs the EARS coverage check.
-- `PreToolUse` runs `scripts/guard-writes.mjs`, which exits 2 for `.env` paths and private-key bodies. A test covers both the allow and the block. Exit 2 is the documented block code.
-- `PostTaskExec` is `npm test`. The local runner skips it unless `--all`, so the hook check does not recurse.
-- `SessionStart` is an agent prompt. It is valid JSON. It was not injected into a Kiro conversation, because there was no Kiro session.
-
-`scripts/run-hooks.mjs` is the local stand-in that feeds JSON on stdin and checks the exit code. It prints `skip agent hook` for the session prompt. That line is intentional. Before the hooks, it runs `scripts/check-kiro-layout.mjs`, which rejects a hook file that is not schema v1, a steering file whose front matter is not one of `always`, `fileMatch`, `manual`, or `auto`, an exchange-clerk profile missing `includeMcpJson: true`, or an MCP config that does not launch `mcp/server.ts`. That check is also a Vitest.
-
-### Steering
-
-`.kiro/steering/` has `product.md`, `tech.md`, and `structure.md` with `inclusion: always`, plus `exchange-invariants.md` and `desk-accessibility.md` with `inclusion: fileMatch` and `fileMatchPattern`, which is the front matter documented at https://kiro.dev/docs/steering/. The reducer and the components follow those files: one cord, simulated residents, captions as text, contrast pairs tested from `src/theme/tokens.ts`.
-
-### MCP
-
-`.kiro/settings/mcp.json` points at `npx --no-install tsx mcp/server.ts`. The server implements initialize, tools/list, and tools/call for `list_residents`, `judge_call`, and `validate_pegs`. `judge_call` uses `judgeCall` and `effectivePolicy` from the desk. `mcp/server.test.ts` calls the handler and speaks Content-Length framing to a spawned process. Kiro itself did not connect to the server.
-
-### Custom agents
-
-`.kiro/agents/exchange-clerk.md` is a Markdown profile in the shape documented at https://kiro.dev/docs/custom-agents/: `tools`, `includeMcpJson: true`, `includePowers: false`, resources, and a prompt body. It was not selected in Kiro IDE, CLI, or Web.
-
-### Property-based testing
-
-`src/domain/exchange.pbt.test.ts` uses fast-check. Random action sequences must keep charge inside 0–100, must not throw, must keep a connected speaker inside the house, and must cap history at 80. Those are `EARS-NB-21`, `EARS-NB-23`, and `EARS-NB-24`. Vitest ran them. A Kiro PBT power did not.
-
-### Kiro powers
-
-None. No power was installed, including no third-party power.
-
-### Surfaces
-
-IDE, CLI, Web, and Crew were not compared in use, because none of them ran. The files are in the project-scope paths those surfaces document (`.kiro/specs`, `.kiro/hooks`, `.kiro/steering`, `.kiro/settings/mcp.json`, `.kiro/agents`).
+The depth of Kiro use is limited. Most of the build predates the Kiro sessions.
 
 ## Testing instructions for judges
 

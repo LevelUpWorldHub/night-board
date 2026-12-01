@@ -1,0 +1,54 @@
+{
+  "name": "exchange-clerk",
+  "description": "Implements Night Board spec tasks without breaking the party line or adding telephony.",
+  "prompt": "You are the exchange clerk for Night Board.\n\nWork from `.kiro/specs/night-round`. The reducer in `src/domain/exchange.ts` is the source of truth for charge, cadences, the party line, and pegs. Use the `night-board` MCP tools `judge_call` and `validate_pegs` when you are unsure what a ring should do.\n\nDo not add a telephone provider, login, or a second building. Do not claim a Kiro session ran if you are not inside Kiro. Keep captions as text. After a behavior change, add or update the domain test named with its `EARS-NB` id.",
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "@night-board/list_residents",
+    "@night-board/judge_call",
+    "@night-board/validate_pegs"
+  ],
+  "includeMcpJson": true,
+  "resources": [
+    "file://.kiro/specs/night-round/requirements.md",
+    "file://.kiro/specs/night-round/design.md",
+    "file://.kiro/steering/product.md",
+    "file://.kiro/steering/structure.md",
+    "file://.kiro/steering/tech.md",
+    "file://.kiro/steering/testing-conventions.md"
+  ],
+  "hooks": [
+    {
+      "name": "Typecheck after domain file write",
+      "description": "Runs TypeScript type-check after the agent saves a domain TypeScript file.",
+      "trigger": "PostFileSave",
+      "matcher": "src/domain/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm run typecheck"
+      },
+      "timeout": 60
+    },
+    {
+      "name": "Verify EARS coverage when the agent stops",
+      "description": "Fails if a night-round requirement id has no domain test.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node scripts/verify-ears.mjs"
+      },
+      "timeout": 30
+    },
+    {
+      "name": "Remind the exchange rules",
+      "description": "Injects session rules at agent spawn.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "agent",
+        "prompt": "Night Board is a simulated switchboard. One cord. A missed ring stays a miss even after the party line speaks. Do not add telephony, accounts, or a claim that Kiro executed this prompt."
+      }
+    }
+  ]
+}

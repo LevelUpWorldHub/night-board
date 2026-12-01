@@ -3,8 +3,8 @@
   "hooks": [
     {
       "name": "Typecheck after domain file write",
-      "description": "Runs TypeScript type-check after the agent writes or edits a domain TypeScript file, so type errors surface before the next action.",
-      "trigger": "PostToolUse",
+      "description": "Runs TypeScript type-check after the agent saves a domain TypeScript file, so type errors surface before the next action.",
+      "trigger": "PostFileSave",
       "matcher": "src/domain/.*\\.ts$",
       "action": {
         "type": "command",

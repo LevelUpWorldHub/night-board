@@ -74,4 +74,14 @@ describe("exchange properties", () => {
     }
     expect(desk.history.length).toBeLessThanOrEqual(80);
   });
+
+  it("EARS-NB-31 draft is always clamped to at most 1000 characters", () => {
+    fc.assert(
+      fc.property(fc.string({ maxLength: 2000 }), (text) => {
+        const desk = reduce(createDesk(), { type: "set-draft", text });
+        expect(desk.draft.length).toBeLessThanOrEqual(1000);
+      }),
+      { numRuns: 50 },
+    );
+  });
 });

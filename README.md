@@ -1,10 +1,12 @@
 # Night Board
 
-**Live demo:** [https://night-board-kiroween.vercel.app](https://night-board-kiroween.vercel.app)
+**Live demo:** [https://night-board-kiroween.vercel.app](https://night-board-kiroween.vercel.app) · **Demo video:** [YouTube](https://www.youtube.com/watch?v=1kKznln-qYc) (2:32)
 
 A manual telephone switchboard for one building's night round. You wind the magneto, ring the jacks in order, and a missed answer leaves a dark window on Harrow House plus a peg on the sheet.
 
 This is a Kiroween 2026 Resurrection entry. The residents are simulated. The app does not place telephone calls.
+
+**Built with Kiro, honestly:** the app and the original `.kiro/` files were written by a Cursor agent in Kiro's project layout. On 1 December 2026 real Kiro CLI sessions added spec requirements (EARS-NB-29..31), steering, a CLI custom agent, hook fixes, and tests, and called the project's MCP server. See `SUBMISSION.md` and `.kiro/SESSION-NOTES.md`.
 
 ## Run it
 

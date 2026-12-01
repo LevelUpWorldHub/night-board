@@ -122,3 +122,13 @@ Removed the unused scaffold icons. README now records that `npm audit` was clean
 ## Stop rule
 
 Stopped after rounds 7 and 8 left every score unchanged. Do not invent a Kiro transcript or a video URL to push those two criteria higher.
+
+## Round 9 — status correction, 1 December 2026
+
+Earlier rounds said Kiro had not executed the project, there was no public video, and no deploy. That is now partly out of date:
+
+- Deployed and public: https://night-board-kiroween.vercel.app (Vercel Authentication switched off for this project, HTTP 200).
+- Public YouTube demo: https://www.youtube.com/watch?v=1kKznln-qYc (2:32). Its title and description still say "Haunted Switchboard Mystery" and "built spec-first with Kiro" and need editing in YouTube Studio; the narration also says "spec-driven from the first commit", which overstates the Kiro use.
+- Kiro CLI 3.6.2 ran three real sessions on 1 December (see `SUBMISSION.md`). They added EARS-NB-29..31, a valid CLI custom agent, steering, a hook-trigger fix and tests, and called the MCP tools. The app itself and the original `.kiro/` files were still written by a Cursor agent.
+
+Scores are not re-assigned here. Technological Implementation still rests mostly on pre-Kiro work, and Presentation depends on a video whose framing needs correcting. The Stage One rule says insufficient Kiro use can disqualify.

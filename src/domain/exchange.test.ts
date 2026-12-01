@@ -174,6 +174,27 @@ describe("exchange", () => {
     expect(cleanSlip("only CR\r here")).toEqual({ ok: true, text: "only CR here" });
   });
 
+  it("EARS-NB-30 a door answer records a door peg and keeps the window lit", () => {
+    let desk = reduce(createDesk(), { type: "start-round" }, 5);
+    // Ring Ada (prompt, answers on first cadence) then hang up
+    desk = reduce(ringOut(wind(desk, 80, 5), 5), { type: "hangup" }, 5);
+    // Ring Marcus (never in rehearsal) — no-answer
+    desk = ringOut(wind(desk, 80, 5), 5);
+    expect(desk.phase).toMatchObject({ kind: "no-answer", residentId: "marcus-pell" });
+    // Operator presses the door button
+    desk = reduce(desk, { type: "door" }, 6);
+    expect(desk.phase.kind).toBe("idle");
+    const peg = desk.round?.pegs.find((p) => p.residentId === "marcus-pell");
+    expect(peg?.outcome).toBe("door");
+    expect(windowLit(desk, "marcus-pell")).toBe(true);
+  });
+
+  it("EARS-NB-31 oversized draft is clamped to 1000 characters", () => {
+    const long = "x".repeat(1200);
+    const desk = reduce(createDesk(), { type: "set-draft", text: long });
+    expect(desk.draft.length).toBe(1000);
+  });
+
   it("EARS-NB-22 a party report still records the missed ring", () => {
     let desk = reduce(createDesk(), { type: "start-round" }, 4);
     desk = reduce(ringOut(wind(desk, 80, 4), 4), { type: "hangup" }, 4);
